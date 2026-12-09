@@ -1,4 +1,4 @@
-# Nuit du volley de Noël – site du tournoi
+# Nuit du volley – site du tournoi
 
 Site à page unique pour le tournoi de volley (rondes suisses, 12 équipes, 3 terrains) :
 planning, matchs, classement et finales, mis à jour en direct sur les téléphones.
