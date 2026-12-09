@@ -11,7 +11,9 @@
 <script data-src>try{var _t=localStorage.getItem("theme");if(!_t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)_t="dark";document.documentElement.dataset.theme=_t||"light";}catch(e){document.documentElement.dataset.theme="light";}</script>
 <!-- Polices : pas de requête réseau quand la page est ouverte comme fichier local (mode hors ligne) -->
 <script data-src>if(location.protocol!=="file:"){var _l=document.createElement("link");_l.rel="stylesheet";_l.href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Chakra+Petch:wght@600;700&display=swap";document.head.appendChild(_l);}</script>
-<title data-src>Tournoi de volley</title>
+<title data-src>Nuit du volley ESMT</title>
+<meta name="apple-mobile-web-app-title" content="Nuit du volley ESMT" data-src>
+<meta name="application-name" content="Nuit du volley ESMT" data-src>
 <style data-src>
 :root{--red:#d90f27;--green:#15803d;--bg:#f3f5fb;--mut:#54608a;--line:#d9deef;--g0:#dcf3e6;--g1:#fff3cd;--g2:#fde3d6;--card:#fff;--txt:#141a33;--ink:#0b1030;--chip:#eceff9;--ibd:#b8c0dc;--hl:#fff5c2;--sel:#ffe94d;--tbd:rgba(0,0,0,.06);--shadow:rgba(20,30,80,.10);--doneb:#dcf3e6;--donec:#15803d;--brand:#0899b8;--brandfg:#04121c;--arb:#d92bb4;--arbfg:#1a0420;--yel:#f5c400;--yelfg:#1b1700;--nt:#0e7490;--arbx:#b0158f;--yelx:#8a5200;--me:#8a5200;--toast:#141a33;--neon:#0e7490;--stok:#15803d;--stko:#b91c1c;color-scheme:light}
 :root[data-theme=dark]{--bg:#070912;--card:#0d1226;--txt:#eef2ff;--ink:#ffffff;--chip:#141a33;--ibd:#3a4678;--mut:#a3aed6;--line:#26305a;--g0:#123a2c;--g1:#3a3515;--g2:#40291d;--hl:rgba(255,233,77,.10);--sel:#5c4f10;--tbd:rgba(255,255,255,.08);--shadow:rgba(0,0,0,.5);--doneb:#123a2c;--donec:#7be0a0;--brand:#2be4ff;--arb:#ff4fd8;--yel:#ffe94d;--nt:#2be4ff;--arbx:#ff4fd8;--yelx:#ffe94d;--me:#ffe94d;--toast:#26305a;--neon:#2be4ff;--stok:#9be29b;--stko:#ffb3a8;color-scheme:dark}
@@ -507,7 +509,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    - servie par le site : l'état vit dans la base (Supabase) ;
    - enregistrée sur un ordinateur et ouverte comme fichier : mode hors ligne, l'état vit dans le navigateur. */
 const LOCAL=location.protocol==='file:';
-if(LOCAL)document.title='Tournoi de volley – hors ligne';
+if(LOCAL)document.title='Nuit du volley ESMT – hors ligne';
 let STORE_OK=true;
 /* Réglages mémorisés dans le navigateur (onglet, équipe, code…) : préfixe propre au mode, et jamais d'erreur si le stockage est bloqué. */
 const ls={
