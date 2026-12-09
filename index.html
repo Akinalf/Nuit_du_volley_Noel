@@ -271,7 +271,7 @@ let ST=null;
 class Err extends Error{constructor(msg,soft){super(msg);this.msg=msg;this.soft=!!soft;}}
 const clone=o=>JSON.parse(JSON.stringify(o));
 function defaultState(){
-  return{settings:{title:'Nuit du volley de Noël',accueil:'18:00',start:'18:30',slot:25,pause:45,classement:10,remise:20},
+  return{settings:{title:'Nuit du volley',accueil:'18:00',start:'18:30',slot:25,pause:45,classement:10,remise:20},
     teams:Array.from({length:N_TEAMS},(_,i)=>'Équipe '+(i+1)),rounds:Array(N_ROUNDS).fill(null),finals:{}};
 }
 function normalize(d){
