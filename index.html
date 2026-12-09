@@ -774,8 +774,7 @@ const MENU={
   ]
 };
 function rMenu(){
-  let h=`<section class="card"><h3>La buvette</h3><p class="mut">Croques, crêpes et boissons toute la soirée.</p></section>`;
-  h+=`<div class="mf-g">${MENU.formules.map(f=>`<div class="pn mf ${f.k}"><div class="pnh">${f.t.toUpperCase()}</div><div class="mfr"><div><div class="mft">${f.d}</div><div class="pns">Soda au choix · verre de 30 cl</div></div><div class="pnd">${f.p}</div></div></div>`).join('')}</div>`;
+  let h=`<div class="mf-g">${MENU.formules.map(f=>`<div class="pn mf ${f.k}"><div class="pnh">${f.t.toUpperCase()}</div><div class="mfr"><div><div class="mft">${f.d}</div><div class="pns">Soda au choix · verre de 30 cl</div></div><div class="pnd">${f.p}</div></div></div>`).join('')}</div>`;
   h+=MENU.sections.map(sc=>`<section class="card"><h3>${sc.t}</h3>${sc.items.map(it=>`<div class="mi-w"><div class="mi"><b>${it.n}</b><span class="ld"></span><span class="pr">${it.p}</span></div>${it.veg?`<div class="vg"><span class="chip">Jambon</span><span class="mut">ou</span><span class="chip veg">${LEAF}Végé (pois chiches)</span></div>`:''}${it.d?`<div class="md">${it.d}</div>`:''}</div>`).join('')}</section>`).join('');
   return h;
 }
