@@ -147,6 +147,25 @@ header h1 span{display:block;color:var(--nt)}
 :root[data-theme=dark] .sn.k-mat{box-shadow:0 0 18px rgba(43,228,255,.16)}
 :root[data-theme=dark] .lvc.a .lvp{box-shadow:0 0 30px rgba(43,228,255,.4)}
 :root[data-theme=dark] .lvc.b .lvp{box-shadow:0 0 30px rgba(255,79,216,.45)}
+/* ----- Onglet Buvette ----- */
+nav:has(button:nth-child(6)) button{font-size:clamp(10px,2.65vw,15px);letter-spacing:-.04em}
+.mf-g{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 10px}
+@media(min-width:560px){.mf-g{grid-template-columns:1fr 1fr}}
+.mf .pnh{margin-bottom:6px}
+.mfr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.mft{font-family:var(--fd);font-size:24px;font-weight:800;line-height:1.1;text-transform:uppercase}
+.mf .pnd{color:var(--k);white-space:nowrap}
+.mi-w+.mi-w{border-top:1px solid var(--line)}
+.mi{display:flex;align-items:baseline;gap:10px;padding:9px 0 4px}
+.mi b{font-size:18px;color:var(--ink)}
+.mi .ld{flex:1;min-width:12px;border-bottom:2px dotted var(--ibd);transform:translateY(-4px)}
+.mi .pr{font-family:var(--fn);font-weight:700;font-size:22px;color:var(--yelx);white-space:nowrap;font-variant-numeric:tabular-nums}
+.md{font-size:14px;color:var(--mut);padding:0 0 8px}
+.vg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:2px 0 6px}
+.vg .chip{font-size:13px;padding:4px 10px;display:inline-flex;align-items:center;gap:5px}
+.chip.veg{background:var(--doneb);color:var(--donec)}
+.chip.veg svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .chip.veg{box-shadow:0 0 10px rgba(123,224,160,.35)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -570,7 +589,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
 /* Mode organisateur : le code est vérifié par le serveur (fonctions check_pin / save_state). Les joueurs n'ont pas l'onglet Réglages. */
 let ORGA=false;
-const TABS_BASE=[['home','Accueil'],['matches','Matchs'],['rank','Classement'],['finals','Finales']];
+const TABS_BASE=[['home','Accueil'],['matches','Matchs'],['rank','Classement'],['finals','Finales'],['menu','Buvette']];
 const tabsList=()=>TABS_BASE.concat(ORGA?[['admin','Réglages']]:[]);
 let S=null,tab=ls.get('tab')||'home',pin=ls.get('pin')||'',admin=false,my=ls.get('team')||'',swapSel=null,lastVer=-1,online=true,pending=false;
 const nm=side=>side.t!=null?S.teams[side.t]:(side.label||'À définir');
@@ -603,6 +622,7 @@ const ICON={
   matches:svg('<circle cx="12" cy="12" r="10"/><path d="M12 12A9 9 0 0 0 20.99 16.38M12 12A9 9 0 0 0 3.71 17.59M12 12A9 9 0 0 0 11.3 2.02M16.31 15.77A13 13 0 0 0 20.09 6.12M6.58 13.85A13 13 0 0 0 13.05 21.95M13.11 6.38A13 13 0 0 0 2.86 7.93"/>'),
   rank:svg('<rect x="3" y="12" width="5" height="8"/><rect x="9.500" y="5" width="5" height="15"/><rect x="16" y="15" width="5" height="5"/>'),
   finals:svg('<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4"/><path d="M17 6h3a3 3 0 0 1-3 4"/>'),
+  menu:svg('<path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/>'),
   admin:svg('<path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/>'),
   moon:svg('<path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/>'),
   sun:svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>')
@@ -740,6 +760,26 @@ function rFinals(){
   return h;
 }
 
+/* ----- Buvette (carte du stand, contenu fixe) ----- */
+const LEAF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14z"/><path d="M5 19l7-7"/></svg>';
+const MENU={
+  formules:[
+    {k:'k-mat',t:'Formule 1',d:'2 croque-monsieur<br>+ 1 soda',p:'6 €'},
+    {k:'k-arb',t:'Formule 2',d:'1 croque-monsieur<br>+ 1 soda + 1 crêpe',p:'5 €'}
+  ],
+  sections:[
+    {t:'Salé',items:[{n:'Croque-monsieur',p:'2,50 €',veg:true,d:'Emmental et crème'}]},
+    {t:'Sucré',items:[{n:'Crêpe',p:'1,50 €',d:'Nutella, sucre ou confiture'},{n:'Part de gâteau',p:'1 €'}]},
+    {t:'Boissons',items:[{n:'Soda 30 cl',p:'2 €',d:'Coca-Cola · Ice Tea pêche · Oasis Tropical'},{n:'Café',p:'1 €',d:'Sucre à disposition'}]}
+  ]
+};
+function rMenu(){
+  let h=`<section class="card"><h3>La buvette</h3><p class="mut">Croques, crêpes et boissons toute la soirée.</p></section>`;
+  h+=`<div class="mf-g">${MENU.formules.map(f=>`<div class="pn mf ${f.k}"><div class="pnh">${f.t.toUpperCase()}</div><div class="mfr"><div><div class="mft">${f.d}</div><div class="pns">Soda au choix · verre de 30 cl</div></div><div class="pnd">${f.p}</div></div></div>`).join('')}</div>`;
+  h+=MENU.sections.map(sc=>`<section class="card"><h3>${sc.t}</h3>${sc.items.map(it=>`<div class="mi-w"><div class="mi"><b>${it.n}</b><span class="ld"></span><span class="pr">${it.p}</span></div>${it.veg?`<div class="vg"><span class="chip">Jambon</span><span class="mut">ou</span><span class="chip veg">${LEAF}Végé (pois chiches)</span></div>`:''}${it.d?`<div class="md">${it.d}</div>`:''}</div>`).join('')}</section>`).join('');
+  return h;
+}
+
 /* ----- Saisie / Admin ----- */
 function rAdmin(){
   const s=S.settings;
@@ -766,7 +806,7 @@ function render(){
   const a=$('#app'),ae=document.activeElement;
   if(ae&&a.contains(ae)&&/INPUT|SELECT/.test(ae.tagName)&&(tab==='admin'||ae.id==='pin')){pending=true;return;}
   pending=false;
-  a.innerHTML=({home:rHome,matches:rMatches,rank:rRank,finals:rFinals,admin:rAdmin})[tab]();
+  a.innerHTML=({home:rHome,matches:rMatches,rank:rRank,finals:rFinals,menu:rMenu,admin:rAdmin})[tab]();
 }
 document.addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(!document.activeElement||!/INPUT|SELECT/.test(document.activeElement.tagName))render();},50);});
 
