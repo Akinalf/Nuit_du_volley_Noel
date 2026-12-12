@@ -286,7 +286,7 @@ function normalize(d){
   d.finals=d.finals||{};
   return d;
 }
-const validScore=(a,b)=>{const mx=Math.max(a,b),mn=Math.min(a,b);return(mx===18&&mn<=16)||(mx===19&&mn===17)||(mx===20&&mn===18)||(mx===21&&(mn===19||mn===20));};
+const validScore=(a,b)=>{const mx=Math.max(a,b),mn=Math.min(a,b);return(mx===21&&mn<=19)||(mx>=22&&mx<=24&&mn===mx-2)||(mx===25&&(mn===23||mn===24));};
 const scored=m=>m.sa!=null&&m.sb!=null;
 const complete=r=>r!=null&&r.every(scored);
 const mins=s=>{const p=String(s).split(':'),h=parseInt(p[0],10),m=parseInt(p[1],10);if(!(h>=0&&h<24&&m>=0&&m<60))throw new Error('hh:mm');return h*60+m;};
@@ -421,7 +421,7 @@ function parseScore(d){
   const sa=Number(d.sa),sb=Number(d.sb);
   if(d.sa===''||d.sb===''||!Number.isInteger(sa)||!Number.isInteger(sb)||sa<0||sb<0||sa>99||sb>99)throw new Err('Score invalide.');
   if(sa===sb)throw new Err('Un match de volley ne peut pas finir sur une égalité.');
-  if(!d.force&&!validScore(sa,sb))throw new Err('Score inhabituel (valides : 18-0 à 18-16, 19-17, 20-18, 21-19, 21-20).',true);
+  if(!d.force&&!validScore(sa,sb))throw new Err('Score inhabituel (valides : 21-0 à 21-19, 22-20, 23-21, 24-22, 25-23, 25-24).',true);
   return[sa,sb];
 }
 const winnerOf=m=>m.sa==null?null:(m.sa>m.sb?m.a.t:m.b.t);
