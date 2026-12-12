@@ -359,7 +359,7 @@ function buildSchedule(groups){
       out.push({kind:'round',round:r+1,label:'Ronde '+(r+1)+' – Vague '+(v+1),start:cur,end:cur+slot,matches:ms,done:ms.length>0&&ms.every(m=>m.sa!=null)});
       cur+=slot;
     }
-    if(r===1){out.push({kind:'info',label:'Pause repas',start:cur,end:cur+pause,matches:[],done:false});cur+=pause;}
+    if(r===2){out.push({kind:'info',label:'Pause repas',start:cur,end:cur+pause,matches:[],done:false});cur+=pause;}
   }
   out.push({kind:'info',label:'Classement et constitution des groupes',start:cur,end:cur+clas,matches:[],done:false});
   cur+=clas;
